@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CSS Triangle Generator - CSS三角形ジェネレーター</title>
+<meta name="description" content="直感的な操作でCSS三角形コードを生成。方向・サイズ・色をカスタマイズでき、コピー＆ペーで 바로使用可能。">
+<meta name="theme-color" content="#ff6b6b">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="icon-192.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CSS Triangle Generator">
+<meta property="og:description" content="直感的な操作でCSS三角形コードを生成">
+<meta property="og:url" content="https://css-triangle-generator.github.io/">
+<meta property="og:image" content="icon-512.svg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CSS Triangle Generator">
+<meta name="twitter:description" content="直感的な操作でCSS三角形コードを生成">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<link href="style.css" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CSS Triangle Generator",
+  "description": "直感的な操作でCSS三角形コードを生成するツール",
+  "url": "https://css-triangle-generator.github.io/",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Web Browser",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  }
+}
+</script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">メインコンテンツへスキップ</a>
+<div class="container">
+<header>
+<h1>🔺 CSS Triangle Generator</h1>
+<p>方向・サイズ・色を調整してCSS三角形を生成</p>
+<button id="theme-toggle" class="theme-toggle" aria-label="テーマを切り替え" title="テーマ切り替え">
+<svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+<svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
+</header>
+<main id="main-content">
+<div class="preview" role="img" aria-label="三角形のプレビュー">
+<div id="triangle"></div>
+</div>
+<nav class="controls" aria-label="三角形設定">
+<div class="dirs" role="group" aria-label="三角形の方向">
+<button class="d-btn active" data-dir="up" aria-pressed="true">▲<span class="btn-text">上</span></button>
+<button class="d-btn" data-dir="right" aria-pressed="false">▶<span class="btn-text">右</span></button>
+<button class="d-btn" data-dir="down" aria-pressed="false">▼<span class="btn-text">下</span></button>
+<button class="d-btn" data-dir="left" aria-pressed="false">◀<span class="btn-text">左</span></button>
+</div>
+<label>幅 <input type="range" id="w" min="10" max="300" value="100" aria-label="三角形の幅"><input type="number" id="wn" min="10" max="300" value="100" aria-label="三角形の幅（数値入力）"></label>
+<label>高さ <input type="range" id="h" min="10" max="300" value="100" aria-label="三角形の高さ"><input type="number" id="hn" min="10" max="300" value="100" aria-label="三角形の高さ（数値入力）"></label>
+<label>色 <input type="color" id="c" value="#ff6b6b" aria-label="三角形の色"><input type="text" id="ch" value="#ff6b6b" maxlength="7" aria-label="三角形の色（HEXコード）"></label>
+</div>
+<div class="code-box">
+<label for="code" class="sr-only">生成されたCSSコード</label>
+<textarea id="code" readonly aria-label="生成されたCSSコード"></textarea>
+<button id="copy" aria-label="コードをコピー">📋 コピー</button>
+</div>
+</main>
+<footer>
+<section class="donation" aria-label="サポート">
+<h2>☕ サポートする</h2>
+<p>このツールが気に入ったら咖啡を一杯いかがですか？</p>
+<div class="donation-buttons">
+<a href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer" class="donation-btn kofi">
+<span>Ko-fi</span>
+</a>
+<a href="https://buymeacoffee.com/" target="_blank" rel="noopener noreferrer" class="donation-btn bmc">
+<span>Buy Me a Coffee</span>
+</a>
+</div>
+</section>
+<p class="copyright">&copy; 2026 CSS Triangle Generator</p>
+</footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
